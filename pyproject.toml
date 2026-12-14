@@ -1,0 +1,17 @@
+[project]
+name = "dsprogramming2"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "安西紗希", email = "chanpin@chanpin.local" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+dsprogramming2 = "dsprogramming2:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
