@@ -4,8 +4,14 @@ import flet as ft
 def main(page: ft.Page):
     counter = ft.Text("0", size=50, data=0)
 
+    hello_world = ft.Text("Hello World", size=50)
+
     def increment_click(e: ft.Event[ft.FloatingActionButton]):
         counter.data += 1
+        counter.value = str(counter.data)
+
+    def decrement_click(e: ft.Event[ft.FloatingActionButton]):
+        counter.data -= 1
         counter.value = str(counter.data)
 
     page.floating_action_button = ft.FloatingActionButton(
@@ -15,7 +21,19 @@ def main(page: ft.Page):
         ft.SafeArea(
             expand=True,
             content=ft.Container(
-                content=counter,
+                content=ft.Column(
+    controls=[
+    hello_world,
+    counter,
+    ft.FloatingActionButton(
+        icon=ft.Icons.REMOVE,
+        key="decrement",
+        on_click=decrement_click,
+    ),
+],
+    alignment=ft.MainAxisAlignment.CENTER,
+    horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+),
                 alignment=ft.Alignment.CENTER,
             ),
         )
