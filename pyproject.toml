@@ -7,7 +7,9 @@ authors = [
     { name = "安西紗希", email = "chanpin@chanpin.local" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "flet>=1.1.4",
+]
 
 [project.scripts]
 dsprogramming2 = "dsprogramming2:main"
